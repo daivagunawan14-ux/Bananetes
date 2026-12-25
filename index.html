@@ -810,6 +810,43 @@
     }
     .d-chip.active span { color: var(--espresso); }
 
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .t-chip {
+      border: 1.5px solid var(--line);
+      background: #FFFDF7;
+      color: var(--espresso);
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .t-chip span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .t-chip.active {
+      background: var(--banana);
+      border-color: var(--gold);
+    }
+    .t-chip.active span { color: var(--espresso); }
+
+    .field-note {
+      margin: 6px 2px 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .quick-msgs {
       display: flex;
       flex-wrap: wrap;
@@ -1276,7 +1313,7 @@
       <div class="quick-stats">
         <div class="stat-pill">
           <strong>06–12 Jan</strong>
-          <span>Delivery 2027</span>
+          <span>Kec. Minggu</span>
         </div>
         <div class="stat-pill">
           <strong>Order H-3</strong>
@@ -1385,7 +1422,7 @@
         </div>
 
         <div class="f-card">
-          <h3 class="f-title"><span class="f-num">3</span> Pengambilan &amp; Tanggal Kirim</h3>
+          <h3 class="f-title"><span class="f-num">3</span> Pengambilan &amp; Jadwal Kirim</h3>
           <div class="field">
             <label>Metode Pengambilan <span class="req">*</span></label>
             <div class="method-grid" id="methodGrid">
@@ -1397,6 +1434,12 @@
           <div class="field" style="margin-top:14px;">
             <label>Pilih Tanggal Kirim (06 – 12 Jan 2027) <span class="req">*</span></label>
             <div class="date-grid" id="dateGrid"></div>
+            <p class="field-note">* Minggu, 10 Jan 2027 toko tutup (tidak melayani pengambilan/pengiriman).</p>
+          </div>
+          <div class="field" style="margin-top:14px;">
+            <label>Pilih Jam Pengambilan (WITA) <span class="req">*</span></label>
+            <div class="time-grid" id="timeGrid"></div>
+            <p class="field-note">Berlaku untuk Self Pick Up, Gojek, maupun Grab.</p>
           </div>
         </div>
 
@@ -1492,9 +1535,14 @@
         { value: "07 Januari 2027", label: "07 Jan 2027", day: "Kamis" },
         { value: "08 Januari 2027", label: "08 Jan 2027", day: "Jumat" },
         { value: "09 Januari 2027", label: "09 Jan 2027", day: "Sabtu" },
-        { value: "10 Januari 2027", label: "10 Jan 2027", day: "Minggu" },
         { value: "11 Januari 2027", label: "11 Jan 2027", day: "Senin" },
         { value: "12 Januari 2027", label: "12 Jan 2027", day: "Selasa" }
+      ],
+      PICKUP_TIMES: [
+        { value: "10.00 WITA", label: "10.00", sub: "WITA" },
+        { value: "13.00 WITA", label: "13.00", sub: "WITA" },
+        { value: "16.00 WITA", label: "16.00", sub: "WITA" },
+        { value: "19.00 WITA", label: "19.00", sub: "WITA" }
       ]
     };
 
@@ -1569,6 +1617,7 @@
       cart: new Map(),
       method: "Self Pick Up",
       date: CONFIG.DELIVERY_DATES[0].value,
+      time: CONFIG.PICKUP_TIMES[0].value,
       lastMsg: ""
     };
 
@@ -1813,6 +1862,14 @@
       `).join("");
     }
 
+    function renderTimes() {
+      document.getElementById("timeGrid").innerHTML = CONFIG.PICKUP_TIMES.map(t => `
+        <button type="button" class="t-chip ${state.time === t.value ? 'active' : ''}" data-time="${t.value}">
+          ${t.label}<span>${t.sub}</span>
+        </button>
+      `).join("");
+    }
+
     // Global delegated clicks
     document.body.addEventListener("click", e => {
       const z = e.target.closest("[data-zoom]");
@@ -1859,6 +1916,13 @@
       if (!c) return;
       state.date = c.dataset.date;
       document.querySelectorAll(".d-chip").forEach(x => x.classList.toggle("active", x === c));
+    });
+
+    document.getElementById("timeGrid").addEventListener("click", e => {
+      const c = e.target.closest(".t-chip");
+      if (!c) return;
+      state.time = c.dataset.time;
+      document.querySelectorAll(".t-chip").forEach(x => x.classList.toggle("active", x === c));
     });
 
     const sameBox = document.getElementById("sameAsBuyer");
@@ -2067,7 +2131,7 @@
         idPesanan: oid,
         namaPemesan: bName.value.trim(), waPemesan: bPhone.value.trim(),
         namaPenerima: rName.value.trim(), waPenerima: rPhone.value.trim(),
-        metode: state.method, tanggalKirim: state.date,
+        metode: state.method, tanggalKirim: `${state.date} (${state.time})`, jamPengambilan: state.time,
         detailPesanan: lines.join(" | "),
         qtyHampers: t.qH, qtyStrudel: t.qS, qtyBolu: t.qB,
         subtotalProduk: t.sub, totalAddon: t.tAdd, diskon: t.disc, totalBayar: t.grand,
@@ -2093,7 +2157,7 @@
         `No. Order: ${oid}`, ``,
         `*Data Pemesan*`, `Nama: ${payload.namaPemesan}`, `No. WA: ${payload.waPemesan}`, ``,
         `*Data Penerima*`, `Nama: ${payload.namaPenerima}`, `No. WA: ${payload.waPenerima}`, ``,
-        `*Pengambilan & Jadwal*`, `Metode: ${payload.metode}`, `Tanggal Kirim: ${payload.tanggalKirim}`, ``,
+        `*Pengambilan & Jadwal*`, `Metode: ${payload.metode}`, `Tanggal Kirim: ${state.date}`, `Jam Pengambilan: ${state.time}`, ``,
         `*Rincian Pesanan*`, lines.join("\n"), ``,
         `*Ringkasan Biaya*`, biaya.join("\n"), ``,
         ...(state.cards.length === 1
@@ -2140,13 +2204,19 @@
       state.cart.clear();
       [bName, bPhone, rName, rPhone].forEach(el => el.value = "");
       state.cards = [{ id: cardSeq++, to: "", from: "", msg: "" }];
+      state.method = "Self Pick Up";
+      document.querySelectorAll(".m-card").forEach(x => x.classList.toggle("active", x.dataset.method === state.method));
+      state.date = CONFIG.DELIVERY_DATES[0].value;
+      state.time = CONFIG.PICKUP_TIMES[0].value;
       sameBox.checked = false; syncRec(); syncCard();
+      renderDates(); renderTimes();
       renderAllProducts(); renderSummary();
       document.getElementById("confirmModal").classList.remove("show");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     renderDates();
+    renderTimes();
     renderAllProducts();
     renderSummary();
     syncCard();
