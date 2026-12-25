@@ -1286,6 +1286,309 @@
       background: #FFF0B8;
       border-color: var(--gold);
     }
+
+    /* === V6: Live Stock Bar === */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cocoa);
+      box-shadow: 0 2px 8px rgba(96, 62, 16, 0.04);
+    }
+    .sync-bar.live {
+      background: #F2FBF6;
+      border-color: #B4E2C8;
+      color: #156A3B;
+    }
+    .sync-bar.offline {
+      background: #FFF8E6;
+      border-color: #F0CF62;
+      color: var(--gold-dark);
+    }
+    .sync-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D9A026;
+      flex-shrink: 0;
+    }
+    .sync-bar.live .sync-dot { background: #1E9454; }
+    .sync-bar.loading .sync-dot {
+      background: var(--gold);
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .sync-refresh-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sync-refresh-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* === V6: Product Stock & Sold Out === */
+    .hampers-card.sold-out,
+    .treat-card.sold-out {
+      opacity: 0.88;
+      border-color: #E2D6C3;
+      background: #FCF9F4;
+    }
+    .hampers-card.sold-out .photo-stage img,
+    .treat-card.sold-out .treat-thumb img {
+      filter: grayscale(1) brightness(0.72);
+    }
+    .treat-thumb { position: relative; }
+    .soldout-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 24, 10, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .soldout-stamp {
+      background: var(--brand-red);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transform: rotate(-4deg);
+    }
+    .soldout-stamp.sm {
+      font-size: 9.5px;
+      letter-spacing: 0.5px;
+      padding: 3px 7px;
+      border-width: 1.5px;
+    }
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .stock-pill.ok {
+      background: #E7F7EE;
+      color: #156A3B;
+    }
+    .stock-pill.low {
+      background: #FFF0E5;
+      color: #C2410C;
+      border: 1px solid #F7C29B;
+    }
+    .stock-pill.out {
+      background: var(--brand-red);
+      color: #FFFFFF;
+    }
+    .opts-box.disabled-opts {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .soldout-tag {
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+      border: 1.5px solid #F2B2AA;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .mini-b:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* === V6: Date & Hourly Slot Quota === */
+    .d-chip.full,
+    .t-chip.full {
+      background: #F4EEE2;
+      border-color: #DED3BF;
+      color: #A49279;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+    .d-chip.full span,
+    .t-chip.full span {
+      color: var(--brand-red);
+      font-weight: 800;
+    }
+    .t-chip.full .hour-txt,
+    .d-chip.full .date-txt {
+      text-decoration: line-through;
+    }
+    .t-chip.low span {
+      color: #C2410C;
+      font-weight: 700;
+    }
+    .t-chip.ok span {
+      color: #156A3B;
+      font-weight: 600;
+    }
+    .d-chip.active.low span,
+    .t-chip.active.low span {
+      color: #A13207;
+    }
+    .d-chip.active.ok span,
+    .t-chip.active.ok span {
+      color: #135933;
+    }
+    .slot-alert {
+      margin-top: 8px;
+      background: var(--brand-red-soft);
+      border: 1.5px solid #F2B2AA;
+      color: var(--brand-red);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .slot-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .slot-meta-row .field-note { margin: 0; }
+    .mini-refresh-link {
+      border: none;
+      background: none;
+      color: var(--gold-dark);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    /* === V6: Conditional Greeting Card Lock === */
+    .cards-count-badge.locked {
+      background: #F4EEE2;
+      color: #8A765B;
+      border-color: #DED3BF;
+    }
+    .cards-count-badge.warn {
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+      border-color: #F2B2AA;
+    }
+    .card-locked-box {
+      background: #FFF9EB;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .card-locked-icon {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .card-locked-box h4 {
+      margin: 0 0 5px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15.5px;
+      color: var(--espresso);
+    }
+    .card-locked-box p {
+      margin: 0 auto 12px;
+      font-size: 12px;
+      color: var(--cocoa);
+      max-width: 340px;
+      line-height: 1.45;
+    }
+    .locked-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .locked-cta-btn {
+      border: 1.5px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .locked-cta-btn.primary {
+      background: var(--banana);
+      border-color: var(--gold);
+    }
+    .ucapan-item.inactive-excess {
+      opacity: 0.68;
+      border-style: dashed;
+      border-color: #E89F95;
+      background: #FDF5F4;
+    }
+    .ucapan-excess-note {
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .ucapan-item.inactive-excess .inp,
+    .ucapan-item.inactive-excess .txt,
+    .ucapan-item.inactive-excess .q-btn {
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .add-card-btn:disabled {
+      background: #F4EEE2;
+      border-color: #DED3BF;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .addon-card-hint {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 1px;
+    }
   </style>
 </head>
 <body>
@@ -1321,7 +1624,7 @@
         </div>
         <div class="stat-pill">
           <strong>Free Card</strong>
-          <span>Custom Ucapan</span>
+          <span>Hampers / Add-on</span>
         </div>
       </div>
 
@@ -1345,6 +1648,14 @@
     </nav>
 
     <main class="content">
+      <!-- Live Stock Status Bar -->
+      <div class="sync-bar loading" id="syncBar">
+        <div class="sync-left">
+          <span class="sync-dot"></span>
+          <span id="syncTxt">Memeriksa stok &amp; jadwal terbaru...</span>
+        </div>
+        <button type="button" class="sync-refresh-btn" id="syncRefreshBtn">↻ Cek Stok</button>
+      </div>
       <!-- PAKET HAMPERS -->
       <section class="sec-block" id="sec-hampers">
         <div class="sec-title-row">
@@ -1439,18 +1750,34 @@
           <div class="field" style="margin-top:14px;">
             <label>Pilih Jam Pengambilan (WITA) <span class="req">*</span></label>
             <div class="time-grid" id="timeGrid"></div>
-            <p class="field-note">Berlaku untuk Self Pick Up, Gojek, maupun Grab.</p>
+            <div class="slot-meta-row">
+              <p class="field-note" id="slotModeNote">Berlaku untuk Self Pick Up, Gojek, maupun Grab.</p>
+              <button type="button" class="mini-refresh-link" id="slotRefreshBtn">↻ Perbarui Slot</button>
+            </div>
+            <div class="slot-alert" id="slotAlert" style="display:none;"></div>
           </div>
         </div>
 
-        <div class="f-card">
+        <div class="f-card" id="cardsSectionCard">
           <div class="cards-head">
             <h3 class="f-title"><span class="f-num">4</span> Isi Kartu Ucapan</h3>
-            <span class="cards-count-badge" id="cardsCountBadge">1 Kartu</span>
+            <span class="cards-count-badge locked" id="cardsCountBadge">Terkunci</span>
           </div>
-          <p style="font-size:12px; color:var(--muted); margin:-4px 0 12px;">Gratis kartu ucapan custom. Pesan lebih dari 1 hampers dengan penerima berbeda? Tambahkan kartu di bawah.</p>
-          <div id="cardsList"></div>
-          <button type="button" class="add-card-btn" id="addCardBtn">+ Tambah Kartu Ucapan</button>
+          <p id="cardsIntroTxt" style="font-size:12px; color:var(--muted); margin:-4px 0 12px;">Gratis kartu ucapan khusus <strong>Paket Hampers (A–D)</strong> atau Strudel/Bolu yang memilih <strong>Add-on Hiasan Galungan</strong>.</p>
+          <div id="cardsLockedBox" class="card-locked-box" style="display:none;">
+            <div class="card-locked-icon">🔒</div>
+            <h4>Kartu Ucapan Belum Tersedia</h4>
+            <p id="cardsLockedMsg">Pilih salah satu Paket Hampers (A–D) atau centang <strong>Add-on Hiasan Galungan</strong> pada Strudel/Bolu untuk membuka kartu ucapan gratis.</p>
+            <div class="locked-cta-row">
+              <button type="button" class="locked-cta-btn primary" data-jump="sec-hampers">🎁 Lihat Paket Hampers</button>
+              <button type="button" class="locked-cta-btn" data-jump="sec-strudel">✨ Pilih Add-on Strudel/Bolu</button>
+            </div>
+          </div>
+          <div id="cardsActiveArea" style="display:none;">
+            <div id="cardsList"></div>
+            <button type="button" class="add-card-btn" id="addCardBtn">+ Tambah Kartu Ucapan</button>
+            <p class="field-note" id="cardsLimitNote" style="text-align:center; margin-top:7px;"></p>
+          </div>
         </div>
       </section>
 
@@ -1530,6 +1857,12 @@
       DISCOUNT_RATE: 0.05,
       MIN_STRUDEL: 5,
       MIN_BOLU: 5,
+      LOW_STOCK_THRESHOLD: 5,
+      LOW_SLOT_THRESHOLD: 2,
+      // Mode kuota jam default (akan otomatis mengikuti pengaturan di Code-v4.gs bila live sync aktif):
+      // "ORDER" = 1 transaksi order menghabiskan 1 slot jam
+      // "ITEM"  = 1 box/item menghabiskan 1 slot jam
+      SLOT_QUOTA_MODE: "ORDER",
       DELIVERY_DATES: [
         { value: "06 Januari 2027", label: "06 Jan 2027", day: "Rabu" },
         { value: "07 Januari 2027", label: "07 Jan 2027", day: "Kamis" },
@@ -1543,7 +1876,33 @@
         { value: "13.00 WITA", label: "13.00", sub: "WITA" },
         { value: "16.00 WITA", label: "16.00", sub: "WITA" },
         { value: "19.00 WITA", label: "19.00", sub: "WITA" }
-      ]
+      ],
+      // Fallback stok produk lokal jika Sheet belum tersinkron (null = tanpa batas, 0 = SOLD OUT, angka = sisa stok)
+      DEFAULT_PRODUCT_STOCK: {
+        "paket-a": null,
+        "paket-b": null,
+        "paket-c": null,
+        "paket-d": null,
+        "str-choco-h": null,
+        "str-choco-f": null,
+        "str-cc-h": null,
+        "str-cc-f": null,
+        "str-cn-h": null,
+        "str-cn-f": null,
+        "str-pn-h": null,
+        "str-pn-f": null,
+        "bolu-f": null,
+        "bolu-m": null
+      },
+      // Fallback kuota harian per jam jika Sheet belum tersinkron (null = tanpa batas, 0 = HABIS, angka = sisa slot)
+      DEFAULT_TIME_SLOTS: {
+        "06 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null },
+        "07 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null },
+        "08 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null },
+        "09 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null },
+        "11 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null },
+        "12 Januari 2027": { "10.00 WITA": null, "13.00 WITA": null, "16.00 WITA": null, "19.00 WITA": null }
+      }
     };
 
     const IMG = {
@@ -1559,13 +1918,13 @@
 
     const PRODUCTS = [
       {
-        id: "paket-a", cat: "hampers", code: "Paket A", name: "Amerta Hampers", img: IMG.amerta,
+        id: "paket-a", cat: "hampers", includeCard: true, code: "Paket A", name: "Amerta Hampers", img: IMG.amerta,
         desc: "Banana Strudel Half Size (bebas pilih rasa), Chocochip Cookies (190gr), & Kacang Disko (220gr). Include: Bamboo Bag, Card, Spunbound.",
         price: 205000, addonPrice: 0,
         variants: [{ key: "strudel", label: "Rasa Banana Strudel (Half)", options: ["Choco", "Choco Cheese"] }]
       },
       {
-        id: "paket-b", cat: "hampers", code: "Paket B", name: "Swasti Hampers", img: IMG.swasti,
+        id: "paket-b", cat: "hampers", includeCard: true, code: "Paket B", name: "Swasti Hampers", img: IMG.swasti,
         desc: "Banana Strudel Full Size (bebas pilih rasa) & Bolu Pisang Jadul (bebas pilih rasa). Include: Besek, Card, Spunbound.",
         price: 185000, addonPrice: 0,
         variants: [
@@ -1574,7 +1933,7 @@
         ]
       },
       {
-        id: "paket-c", cat: "hampers", code: "Paket C", name: "Sukha Paket", img: IMG.sukha,
+        id: "paket-c", cat: "hampers", includeCard: true, code: "Paket C", name: "Sukha Paket", img: IMG.sukha,
         desc: "Banana Strudel Half Size (bebas pilih rasa) & Bolu Pisang Jadul Mini Size (bebas pilih rasa). Include: Bamboo Bag, Card, Spunbound.",
         price: 155000, addonPrice: 0,
         variants: [
@@ -1583,41 +1942,62 @@
         ]
       },
       {
-        id: "paket-d", cat: "hampers", code: "Paket D", name: "Bolu Pisang Jadul Bundar", img: IMG.bundar,
+        id: "paket-d", cat: "hampers", includeCard: true, code: "Paket D", name: "Bolu Pisang Jadul Bundar", img: IMG.bundar,
         desc: "Bolu Pisang Jadul Bundar (Mini Size) dalam box eksklusif Galungan. Include: Box, Card, Spunbound.",
         price: 120000, addonPrice: 0,
         variants: [{ key: "bolu", label: "Rasa Bolu Pisang", options: ["Meses", "Keju", "Mix Meses Keju"] }]
       },
 
       // Banana Strudel
-      { id: "str-choco-h", cat: "strudel", code: "Half (19 × 10 cm)", name: "Choco Half", img: IMG.strudel, desc: "Banana Strudel cokelat lumer.", price: 36000, addonPrice: 8000, variants: [] },
-      { id: "str-choco-f", cat: "strudel", code: "Full (24 × 13 cm)", name: "Choco Full", img: IMG.strudelFull, desc: "Banana Strudel cokelat lumer ukuran penuh.", price: 68000, addonPrice: 12000, variants: [] },
-      { id: "str-cc-h", cat: "strudel", code: "Half (19 × 10 cm)", name: "Choco Cheese Half", img: IMG.strudel, desc: "Perpaduan cokelat & keju gurih.", price: 39000, addonPrice: 8000, variants: [] },
-      { id: "str-cc-f", cat: "strudel", code: "Full (24 × 13 cm)", name: "Choco Cheese Full", img: IMG.strudelFull, desc: "Perpaduan cokelat & keju ukuran penuh.", price: 78000, addonPrice: 12000, variants: [] },
-      { id: "str-cn-h", cat: "strudel", code: "Half (19 × 10 cm)", name: "Cheese Nutella Half", img: IMG.strudel, desc: "Keju gurih dengan Nutella premium.", price: 48000, addonPrice: 8000, variants: [] },
-      { id: "str-cn-f", cat: "strudel", code: "Full (24 × 13 cm)", name: "Cheese Nutella Full", img: IMG.strudelFull, desc: "Keju gurih & Nutella ukuran penuh.", price: 96000, addonPrice: 12000, variants: [] },
-      { id: "str-pn-h", cat: "strudel", code: "Half (19 × 10 cm)", name: "Peanut Nutella Half", img: IMG.strudel, desc: "Kacang renyah & Nutella premium.", price: 50000, addonPrice: 8000, variants: [] },
-      { id: "str-pn-f", cat: "strudel", code: "Full (24 × 13 cm)", name: "Peanut Nutella Full", img: IMG.strudelFull, desc: "Kacang renyah & Nutella ukuran penuh.", price: 99000, addonPrice: 12000, variants: [] },
+      { id: "str-choco-h", cat: "strudel", includeCard: false, code: "Half (19 × 10 cm)", name: "Choco Half", img: IMG.strudel, desc: "Banana Strudel cokelat lumer.", price: 36000, addonPrice: 8000, variants: [] },
+      { id: "str-choco-f", cat: "strudel", includeCard: false, code: "Full (24 × 13 cm)", name: "Choco Full", img: IMG.strudelFull, desc: "Banana Strudel cokelat lumer ukuran penuh.", price: 68000, addonPrice: 12000, variants: [] },
+      { id: "str-cc-h", cat: "strudel", includeCard: false, code: "Half (19 × 10 cm)", name: "Choco Cheese Half", img: IMG.strudel, desc: "Perpaduan cokelat & keju gurih.", price: 39000, addonPrice: 8000, variants: [] },
+      { id: "str-cc-f", cat: "strudel", includeCard: false, code: "Full (24 × 13 cm)", name: "Choco Cheese Full", img: IMG.strudelFull, desc: "Perpaduan cokelat & keju ukuran penuh.", price: 78000, addonPrice: 12000, variants: [] },
+      { id: "str-cn-h", cat: "strudel", includeCard: false, code: "Half (19 × 10 cm)", name: "Cheese Nutella Half", img: IMG.strudel, desc: "Keju gurih dengan Nutella premium.", price: 48000, addonPrice: 8000, variants: [] },
+      { id: "str-cn-f", cat: "strudel", includeCard: false, code: "Full (24 × 13 cm)", name: "Cheese Nutella Full", img: IMG.strudelFull, desc: "Keju gurih & Nutella ukuran penuh.", price: 96000, addonPrice: 12000, variants: [] },
+      { id: "str-pn-h", cat: "strudel", includeCard: false, code: "Half (19 × 10 cm)", name: "Peanut Nutella Half", img: IMG.strudel, desc: "Kacang renyah & Nutella premium.", price: 50000, addonPrice: 8000, variants: [] },
+      { id: "str-pn-f", cat: "strudel", includeCard: false, code: "Full (24 × 13 cm)", name: "Peanut Nutella Full", img: IMG.strudelFull, desc: "Kacang renyah & Nutella ukuran penuh.", price: 99000, addonPrice: 12000, variants: [] },
 
       // Bolu Pisang Jadul
       {
-        id: "bolu-f", cat: "bolu", code: "Full Size (24 × 11 cm)", name: "Bolu Pisang Jadul Full Size", img: IMG.boluFull,
+        id: "bolu-f", cat: "bolu", includeCard: false, code: "Full Size (24 × 11 cm)", name: "Bolu Pisang Jadul Full Size", img: IMG.boluFull,
         desc: "Bolu pisang klasik lembut loyang 24 × 11 cm.", price: 75000, addonPrice: 12000,
         variants: [{ key: "rasa", label: "Pilih Rasa", options: ["Meses", "Keju", "Mix Meses Keju"] }]
       },
       {
-        id: "bolu-m", cat: "bolu", code: "Mini Size (17 × 9 cm)", name: "Bolu Pisang Jadul Mini Size", img: IMG.boluMini,
+        id: "bolu-m", cat: "bolu", includeCard: false, code: "Mini Size (17 × 9 cm)", name: "Bolu Pisang Jadul Mini Size", img: IMG.boluMini,
         desc: "Bolu pisang klasik lembut loyang 17 × 9 cm.", price: 40000, addonPrice: 8000,
         variants: [{ key: "rasa", label: "Pilih Rasa", options: ["Meses", "Keju", "Mix Meses Keju"] }]
       }
     ];
 
+    function cloneSlots(src) {
+      const out = {};
+      Object.keys(src || {}).forEach(d => {
+        out[d] = Object.assign({}, src[d] || {});
+      });
+      return out;
+    }
+
+    function parseStockVal(v) {
+      if (v === null || v === undefined || v === "" || String(v).trim().toLowerCase() === "unlimited") return null;
+      const n = Number(v);
+      if (!Number.isFinite(n)) return null;
+      return Math.max(0, Math.floor(n));
+    }
+
+    let cardSeq = 1;
     const state = {
       sel: {},
       cart: new Map(),
       method: "Self Pick Up",
       date: CONFIG.DELIVERY_DATES[0].value,
       time: CONFIG.PICKUP_TIMES[0].value,
+      slotQuotaMode: CONFIG.SLOT_QUOTA_MODE,
+      stock: Object.assign({}, CONFIG.DEFAULT_PRODUCT_STOCK),
+      slots: cloneSlots(CONFIG.DEFAULT_TIME_SLOTS),
+      syncStatus: "loading", // loading | live | offline
+      cards: [{ id: cardSeq++, to: "", from: "", msg: "" }],
       lastMsg: ""
     };
 
@@ -1633,12 +2013,74 @@
     const vText = (p, vv) => p.variants.map(v => vv[v.key]).join(" • ");
     const lKey = (pid, vt, add) => `${pid}|${vt}|${add ? 1 : 0}`;
 
+    function getProductStock(pid) {
+      if (!Object.prototype.hasOwnProperty.call(state.stock, pid)) return null;
+      return parseStockVal(state.stock[pid]);
+    }
+
+    function getCartQtyForProduct(pid) {
+      let total = 0;
+      state.cart.forEach(it => { if (it.pid === pid) total += it.qty; });
+      return total;
+    }
+
+    function getRemainingForProduct(pid) {
+      const st = getProductStock(pid);
+      if (st === null) return Infinity;
+      return Math.max(0, st - getCartQtyForProduct(pid));
+    }
+
+    function isProductSoldOut(pid) {
+      const st = getProductStock(pid);
+      return st !== null && st <= 0;
+    }
+
+    function getSlotRemaining(dateVal, timeVal) {
+      const dayMap = state.slots[dateVal];
+      if (!dayMap || !Object.prototype.hasOwnProperty.call(dayMap, timeVal)) return null;
+      return parseStockVal(dayMap[timeVal]);
+    }
+
+    function getTotalCartQty() {
+      let q = 0;
+      state.cart.forEach(it => { q += it.qty; });
+      return q;
+    }
+
+    function getRequiredSlotUnits() {
+      return state.slotQuotaMode === "ITEM" ? Math.max(1, getTotalCartQty()) : 1;
+    }
+
+    function isSlotAvailable(dateVal, timeVal, reqUnits) {
+      const rem = getSlotRemaining(dateVal, timeVal);
+      if (rem === null) return true;
+      const need = reqUnits !== undefined ? reqUnits : getRequiredSlotUnits();
+      return rem >= need;
+    }
+
+    function isDateAvailable(dateVal, reqUnits) {
+      return CONFIG.PICKUP_TIMES.some(t => isSlotAvailable(dateVal, t.value, reqUnits));
+    }
+
+    function getEligibleCardQty() {
+      let eligible = 0;
+      state.cart.forEach(item => {
+        const p = getP(item.pid);
+        if (p && (p.includeCard || item.add)) eligible += item.qty;
+      });
+      return eligible;
+    }
+
+    function isCardEligible() {
+      return getEligibleCardQty() > 0;
+    }
+
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__tt);
-      window.__tt = setTimeout(() => el.classList.remove("show"), 2000);
+      window.__tt = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function openLightbox(src, cap) {
@@ -1647,14 +2089,105 @@
       document.getElementById("lightbox").classList.add("show");
     }
 
+    function reconcileCartWithStock(notify) {
+      const alerts = [];
+      const byPid = new Map();
+      state.cart.forEach(it => {
+        if (!byPid.has(it.pid)) byPid.set(it.pid, []);
+        byPid.get(it.pid).push(it);
+      });
+      byPid.forEach((lines, pid) => {
+        const st = getProductStock(pid);
+        if (st === null) return;
+        const p = getP(pid);
+        if (st <= 0) {
+          lines.forEach(l => state.cart.delete(l.key));
+          alerts.push(`${p.name} habis (dihapus)`);
+          return;
+        }
+        let allowed = st;
+        let trimmed = false;
+        lines.forEach(l => {
+          if (allowed <= 0) {
+            state.cart.delete(l.key);
+            trimmed = true;
+          } else if (l.qty > allowed) {
+            l.qty = allowed;
+            allowed = 0;
+            trimmed = true;
+          } else {
+            allowed -= l.qty;
+          }
+        });
+        if (trimmed) alerts.push(`${p.name} disesuaikan ke sisa ${st}`);
+      });
+      if (notify && alerts.length) toast(alerts.join(" • "));
+    }
+
+    function ensureValidSchedule(notify) {
+      const prevDate = state.date;
+      const prevTime = state.time;
+      const req = getRequiredSlotUnits();
+
+      if (!isDateAvailable(state.date, req)) {
+        const nextDate = CONFIG.DELIVERY_DATES.find(d => isDateAvailable(d.value, req));
+        if (nextDate) state.date = nextDate.value;
+      }
+      if (!isSlotAvailable(state.date, state.time, req)) {
+        const nextTime = CONFIG.PICKUP_TIMES.find(t => isSlotAvailable(state.date, t.value, req));
+        if (nextTime) state.time = nextTime.value;
+      }
+
+      const anyOpen = CONFIG.DELIVERY_DATES.some(d => isDateAvailable(d.value, req));
+      const slotAlert = document.getElementById("slotAlert");
+      if (slotAlert) {
+        if (!anyOpen) {
+          slotAlert.textContent = state.slotQuotaMode === "ITEM" && getTotalCartQty() > 1
+            ? `Tidak ada slot jam dengan sisa kuota minimal ${req} box. Kurangi jumlah pesanan atau hubungi admin.`
+            : "Maaf, semua jadwal tanggal & jam pengiriman sudah penuh. Hubungi admin untuk info kloter tambahan.";
+          slotAlert.style.display = "block";
+        } else {
+          slotAlert.style.display = "none";
+        }
+      }
+
+      if (notify && (prevDate !== state.date || prevTime !== state.time) && anyOpen) {
+        toast(`Slot ${prevTime} (${prevDate}) penuh, dipindah ke ${state.time} (${state.date})`);
+      }
+      return anyOpen;
+    }
+
     function changeQty(pid, vt, add, delta) {
+      const p = getP(pid);
+      if (!p) return;
       const key = lKey(pid, vt, add);
       const cur = state.cart.get(key)?.qty || 0;
+      const st = getProductStock(pid);
+
+      if (delta > 0) {
+        if (st !== null && st <= 0) {
+          toast(`Maaf, ${p.name} sudah SOLD OUT`);
+          return;
+        }
+        const rem = getRemainingForProduct(pid);
+        if (rem < delta) {
+          toast(`Batas stok ${p.name} tercapai (maks. ${st})`);
+          return;
+        }
+      }
+
       const next = cur + delta;
       if (next <= 0) state.cart.delete(key);
       else state.cart.set(key, { key, pid, vt, add, qty: next });
+
       renderAllProducts();
       renderSummary();
+      if (state.slotQuotaMode === "ITEM") {
+        ensureValidSchedule(true);
+        renderDates();
+        renderTimes();
+      }
+      renderCards();
     }
 
     function calcTotals() {
@@ -1681,30 +2214,44 @@
       return { qH, qS, qB, tQty, sub, tAdd, disc, src, before, grand: before - disc, promo };
     }
 
-    function buildOptionsHtml(p) {
+    function buildStockPillHtml(pid) {
+      const st = getProductStock(pid);
+      if (st === null) return "";
+      if (st <= 0) return `<span class="stock-pill out">SOLD OUT</span>`;
+      const rem = getRemainingForProduct(pid);
+      if (st <= CONFIG.LOW_STOCK_THRESHOLD || rem <= 2) {
+        return `<span class="stock-pill low">Sisa ${st}</span>`;
+      }
+      return `<span class="stock-pill ok">Stok: ${st}</span>`;
+    }
+
+    function buildOptionsHtml(p, soldOut) {
       const s = state.sel[p.id];
       const vHtml = p.variants.map(v => `
         <div>
           <span class="opt-lbl">${v.label}</span>
           <div class="pills">
-            ${v.options.map(o => `<button type="button" class="opt-btn ${s.vv[v.key] === o ? 'active' : ''}" data-act="var" data-pid="${p.id}" data-vk="${v.key}" data-vv="${o}">${o}</button>`).join("")}
+            ${v.options.map(o => `<button type="button" class="opt-btn ${s.vv[v.key] === o ? 'active' : ''}" data-act="var" data-pid="${p.id}" data-vk="${v.key}" data-vv="${o}" ${soldOut ? 'disabled' : ''}>${o}</button>`).join("")}
           </div>
         </div>
       `).join("");
       const aHtml = p.addonPrice > 0 ? `
         <div class="addon-row ${s.addon ? 'active' : ''}" data-act="add" data-pid="${p.id}">
-          <div class="addon-l"><span class="addon-box">${s.addon ? '✓' : ''}</span><span>Add-on Hiasan Galungan (Sleeve, Card, Ribbon, Paperbag)</span></div>
+          <div class="addon-l">
+            <span class="addon-box">${s.addon ? '✓' : ''}</span>
+            <span>Add-on Hiasan Galungan<span class="addon-card-hint">Termasuk Sleeve, Kartu Ucapan, Ribbon &amp; Paperbag</span></span>
+          </div>
           <span class="addon-p">+${rp(p.addonPrice)}</span>
         </div>
       ` : "";
-      return (vHtml || aHtml) ? `<div class="opts-box">${vHtml}${aHtml}</div>` : "";
+      return (vHtml || aHtml) ? `<div class="opts-box ${soldOut ? 'disabled-opts' : ''}">${vHtml}${aHtml}</div>` : "";
     }
 
     function buildChipsHtml(pid) {
       const lines = Array.from(state.cart.values()).filter(x => x.pid === pid);
       if (!lines.length) return "";
       return `<div class="cart-chips">${lines.map(l => {
-        const lbl = [l.vt, l.add ? "Hiasan" : ""].filter(Boolean).join(" + ") || "Standar";
+        const lbl = [l.vt, l.add ? "Hiasan + Kartu" : ""].filter(Boolean).join(" + ") || "Standar";
         return `<span class="c-chip"><span>${l.qty}× ${lbl}</span><button type="button" data-act="rm" data-key="${encodeURIComponent(l.key)}">×</button></span>`;
       }).join("")}</div>`;
     }
@@ -1719,28 +2266,41 @@
         const curQty = state.cart.get(lKey(p.id, vt, false))?.qty || 0;
         const anyQty = Array.from(state.cart.values()).some(x => x.pid === p.id);
         const discPrice = Math.round(p.price * (1 - CONFIG.DISCOUNT_RATE));
+        const st = getProductStock(p.id);
+        const soldOut = st !== null && st <= 0;
+        const rem = getRemainingForProduct(p.id);
+        const atMax = !soldOut && st !== null && rem <= 0;
         return `
-          <article class="hampers-card ${anyQty ? 'in-cart' : ''}">
+          <article class="hampers-card ${anyQty ? 'in-cart' : ''} ${soldOut ? 'sold-out' : ''}">
             <div class="photo-stage" data-zoom="${p.img}" data-cap="${p.code}: ${p.name}">
               <img src="${p.img}" alt="${p.name}" loading="lazy" />
               <span class="photo-badge">${p.code}</span>
-              ${promo ? `<span class="photo-disc">-5%</span>` : ''}
-              <span class="zoom-hint">🔍 Perbesar</span>
+              ${promo && !soldOut ? `<span class="photo-disc">-5%</span>` : ''}
+              ${soldOut ? `<div class="soldout-overlay"><span class="soldout-stamp">SOLD OUT</span></div>` : `<span class="zoom-hint">🔍 Perbesar</span>`}
             </div>
             <div class="card-body">
               <h3 class="p-title">${p.name}</h3>
               <p class="p-desc">${p.desc}</p>
               <div class="price-row">
                 ${promo ? `<span class="price-now">${rp(discPrice)}</span><span class="price-old">${rp(p.price)}</span><span class="price-save">Hemat 5%</span>` : `<span class="price-now">${rp(p.price)}</span>`}
+                ${buildStockPillHtml(p.id)}
               </div>
-              ${buildOptionsHtml(p)}
+              ${buildOptionsHtml(p, soldOut)}
               <div class="action-row">
-                <div class="active-hint">Pilihan aktif:<br/><strong>${vt}</strong></div>
-                <div class="stepper">
-                  <button type="button" class="s-btn" data-act="dec" data-pid="${p.id}" ${curQty === 0 ? 'disabled' : ''}>−</button>
-                  <span class="s-qty">${curQty}</span>
-                  <button type="button" class="s-btn plus" data-act="inc" data-pid="${p.id}">+</button>
+                <div class="active-hint">
+                  ${soldOut
+                    ? `<strong style="color:var(--brand-red);">Stok habis sementara</strong>`
+                    : `Pilihan aktif:<br/><strong>${vt}</strong>${atMax ? `<br/><span style="color:#C2410C;font-weight:700;">Maks. stok tercapai</span>` : ''}`
+                  }
                 </div>
+                ${soldOut
+                  ? `<span class="soldout-tag">HABIS</span>`
+                  : `<div class="stepper">
+                      <button type="button" class="s-btn" data-act="dec" data-pid="${p.id}" ${curQty === 0 ? 'disabled' : ''}>−</button>
+                      <span class="s-qty">${curQty}</span>
+                      <button type="button" class="s-btn plus" data-act="inc" data-pid="${p.id}" ${atMax ? 'disabled' : ''}>+</button>
+                    </div>`
+                }
               </div>
               ${buildChipsHtml(p.id)}
             </div>
@@ -1757,12 +2317,17 @@
           const curQty = state.cart.get(lKey(p.id, vt, s.addon))?.qty || 0;
           const anyQty = Array.from(state.cart.values()).some(x => x.pid === p.id);
           const unit = p.price + (s.addon ? p.addonPrice : 0);
-          const hint = [vt, s.addon ? "Hiasan" : ""].filter(Boolean).join(" + ");
+          const hint = [vt, s.addon ? "Hiasan + Kartu" : ""].filter(Boolean).join(" + ");
+          const st = getProductStock(p.id);
+          const soldOut = st !== null && st <= 0;
+          const rem = getRemainingForProduct(p.id);
+          const atMax = !soldOut && st !== null && rem <= 0;
           return `
-            <article class="treat-card ${anyQty ? 'in-cart' : ''}">
+            <article class="treat-card ${anyQty ? 'in-cart' : ''} ${soldOut ? 'sold-out' : ''}">
               <div class="treat-top">
                 <div class="treat-thumb" data-zoom="${p.img}" data-cap="${p.name}">
                   <img src="${p.img}" alt="${p.name}" loading="lazy" />
+                  ${soldOut ? `<div class="soldout-overlay"><span class="soldout-stamp sm">SOLD OUT</span></div>` : ''}
                 </div>
                 <div class="treat-info">
                   <div class="p-code">${p.code}</div>
@@ -1771,17 +2336,26 @@
                   <div class="price-row">
                     <span class="price-now">${rp(unit)}</span>
                     ${s.addon ? `<span style="font-size:11px; color:var(--muted);">(${rp(p.price)} + hiasan)</span>` : ''}
+                    ${buildStockPillHtml(p.id)}
                   </div>
                 </div>
               </div>
-              ${buildOptionsHtml(p)}
+              ${buildOptionsHtml(p, soldOut)}
               <div class="action-row">
-                <div class="active-hint">${hint ? `Aktif: <strong>${hint}</strong>` : 'Atur jumlah box'}</div>
-                <div class="stepper">
-                  <button type="button" class="s-btn" data-act="dec" data-pid="${p.id}" ${curQty === 0 ? 'disabled' : ''}>−</button>
-                  <span class="s-qty">${curQty}</span>
-                  <button type="button" class="s-btn plus" data-act="inc" data-pid="${p.id}">+</button>
+                <div class="active-hint">
+                  ${soldOut
+                    ? `<strong style="color:var(--brand-red);">Stok habis sementara</strong>`
+                    : `${hint ? `Aktif: <strong>${hint}</strong>` : 'Atur jumlah box'}${atMax ? `<br/><span style="color:#C2410C;font-weight:700;">Maks. stok tercapai</span>` : ''}`
+                  }
                 </div>
+                ${soldOut
+                  ? `<span class="soldout-tag">HABIS</span>`
+                  : `<div class="stepper">
+                      <button type="button" class="s-btn" data-act="dec" data-pid="${p.id}" ${curQty === 0 ? 'disabled' : ''}>−</button>
+                      <span class="s-qty">${curQty}</span>
+                      <button type="button" class="s-btn plus" data-act="inc" data-pid="${p.id}" ${atMax ? 'disabled' : ''}>+</button>
+                    </div>`
+                }
               </div>
               ${buildChipsHtml(p.id)}
             </article>
@@ -1818,7 +2392,8 @@
         sumItems.innerHTML = Array.from(state.cart.values()).map(item => {
           const p = getP(item.pid);
           const total = (p.price + (item.add ? p.addonPrice : 0)) * item.qty;
-          const sub = [item.vt, item.add ? "+ Hiasan Galungan" : ""].filter(Boolean).join(" • ");
+          const sub = [item.vt, item.add ? "+ Hiasan Galungan & Kartu" : (p.includeCard ? "Termasuk Kartu" : "")].filter(Boolean).join(" • ");
+          const rem = getRemainingForProduct(item.pid);
           return `
             <div class="cart-line">
               <div>
@@ -1830,7 +2405,7 @@
                 <div class="mini-st">
                   <button type="button" class="mini-b" data-act="ldec" data-key="${encodeURIComponent(item.key)}">−</button>
                   <span style="min-width:18px; text-align:center; font-size:12px; font-weight:700;">${item.qty}</span>
-                  <button type="button" class="mini-b" data-act="linc" data-key="${encodeURIComponent(item.key)}">+</button>
+                  <button type="button" class="mini-b" data-act="linc" data-key="${encodeURIComponent(item.key)}" ${rem <= 0 ? 'disabled' : ''}>+</button>
                 </div>
               </div>
             </div>
@@ -1855,19 +2430,141 @@
     }
 
     function renderDates() {
-      document.getElementById("dateGrid").innerHTML = CONFIG.DELIVERY_DATES.map(d => `
-        <button type="button" class="d-chip ${state.date === d.value ? 'active' : ''}" data-date="${d.value}">
-          ${d.label}<span>${d.day}</span>
-        </button>
-      `).join("");
+      const req = getRequiredSlotUnits();
+      document.getElementById("dateGrid").innerHTML = CONFIG.DELIVERY_DATES.map(d => {
+        const open = isDateAvailable(d.value, req);
+        const active = open && state.date === d.value;
+        return `
+          <button type="button" class="d-chip ${active ? 'active' : ''} ${!open ? 'full' : ''}" data-date="${d.value}" ${!open ? 'disabled' : ''}>
+            <span class="date-txt" style="display:inline; font-size:12px; font-weight:700; color:inherit;">${d.label}</span>
+            <span>${open ? d.day : 'Penuh'}</span>
+          </button>
+        `;
+      }).join("");
     }
 
     function renderTimes() {
-      document.getElementById("timeGrid").innerHTML = CONFIG.PICKUP_TIMES.map(t => `
-        <button type="button" class="t-chip ${state.time === t.value ? 'active' : ''}" data-time="${t.value}">
-          ${t.label}<span>${t.sub}</span>
-        </button>
-      `).join("");
+      const req = getRequiredSlotUnits();
+      const noteEl = document.getElementById("slotModeNote");
+      if (noteEl) {
+        noteEl.textContent = state.slotQuotaMode === "ITEM"
+          ? "Kuota jam dihitung per jumlah box/item (Self Pick Up, Gojek, Grab)."
+          : "Berlaku untuk Self Pick Up, Gojek, maupun Grab.";
+      }
+      document.getElementById("timeGrid").innerHTML = CONFIG.PICKUP_TIMES.map(t => {
+        const rem = getSlotRemaining(state.date, t.value);
+        const isZero = rem !== null && rem <= 0;
+        const notEnough = !isZero && rem !== null && rem < req;
+        const full = isZero || notEnough;
+        const low = !full && rem !== null && rem <= CONFIG.LOW_SLOT_THRESHOLD;
+        const ok = !full && rem !== null && rem > CONFIG.LOW_SLOT_THRESHOLD;
+        const active = !full && state.time === t.value;
+        const cls = ["t-chip", active ? "active" : "", full ? "full" : "", low ? "low" : "", ok ? "ok" : ""].filter(Boolean).join(" ");
+        let subTxt = t.sub;
+        if (isZero) subTxt = "Habis";
+        else if (notEnough) subTxt = `Sisa ${rem}`;
+        else if (rem !== null) subTxt = `Sisa ${rem}`;
+        return `
+          <button type="button" class="${cls}" data-time="${t.value}" ${full ? 'disabled' : ''}>
+            <span class="hour-txt" style="display:inline; font-size:12.5px; font-weight:700; color:inherit;">${t.label}</span>
+            <span>${subTxt}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateSyncUi(status, msg) {
+      state.syncStatus = status;
+      const bar = document.getElementById("syncBar");
+      const txt = document.getElementById("syncTxt");
+      const btn = document.getElementById("syncRefreshBtn");
+      if (!bar || !txt || !btn) return;
+      bar.className = "sync-bar " + status;
+      txt.textContent = msg;
+      btn.disabled = status === "loading";
+    }
+
+    function applyLiveData(data, notify) {
+      if (!data || typeof data !== "object") return false;
+      let applied = false;
+      if (data.slotQuotaMode === "ORDER" || data.slotQuotaMode === "ITEM") {
+        state.slotQuotaMode = data.slotQuotaMode;
+      }
+      if (data.stock && typeof data.stock === "object") {
+        const nextStock = Object.assign({}, CONFIG.DEFAULT_PRODUCT_STOCK);
+        Object.keys(data.stock).forEach(k => {
+          nextStock[k] = parseStockVal(data.stock[k]);
+        });
+        state.stock = nextStock;
+        applied = true;
+      }
+      if (data.slots && typeof data.slots === "object") {
+        const nextSlots = cloneSlots(CONFIG.DEFAULT_TIME_SLOTS);
+        Object.keys(data.slots).forEach(d => {
+          if (!nextSlots[d]) nextSlots[d] = {};
+          Object.keys(data.slots[d] || {}).forEach(tm => {
+            nextSlots[d][tm] = parseStockVal(data.slots[d][tm]);
+          });
+        });
+        state.slots = nextSlots;
+        applied = true;
+      }
+      if (applied) {
+        reconcileCartWithStock(notify);
+        ensureValidSchedule(notify);
+        renderAllProducts();
+        renderSummary();
+        renderDates();
+        renderTimes();
+        renderCards();
+      }
+      return applied;
+    }
+
+    function fetchLiveStock(notify) {
+      const nowTxt = () => {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, "0")}.${String(d.getMinutes()).padStart(2, "0")}`;
+      };
+      updateSyncUi("loading", "Memeriksa stok & jadwal terbaru...");
+
+      return new Promise(resolve => {
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(res => {
+              const ok = applyLiveData(res, notify);
+              if (ok) updateSyncUi("live", `Stok & jadwal live • Update ${nowTxt()}`);
+              else updateSyncUi("offline", "Stok default aktif (tab stok belum disetup)");
+              resolve(ok);
+            })
+            .withFailureHandler(() => {
+              updateSyncUi("offline", "Gagal memuat stok live (pakai data default)");
+              resolve(false);
+            })
+            .getLiveStock();
+          return;
+        }
+
+        const baseUrl = (CONFIG.GOOGLE_SHEET_WEBHOOK_URL || "").trim();
+        if (!baseUrl) {
+          updateSyncUi("offline", "Mode stok lokal aktif");
+          resolve(false);
+          return;
+        }
+        const sep = baseUrl.includes("?") ? "&" : "?";
+        fetch(`${baseUrl}${sep}action=getStock&t=${Date.now()}`, { method: "GET", redirect: "follow" })
+          .then(r => r.json())
+          .then(res => {
+            const ok = applyLiveData(res, notify);
+            if (ok) updateSyncUi("live", `Stok & jadwal live • Update ${nowTxt()}`);
+            else updateSyncUi("offline", "Stok default aktif (update Code-v4.gs utk stok live)");
+            resolve(ok);
+          })
+          .catch(() => {
+            updateSyncUi("offline", "Gagal sinkron stok live — klik Cek Stok untuk ulang");
+            resolve(false);
+          });
+      });
     }
 
     // Global delegated clicks
@@ -1875,22 +2572,45 @@
       const z = e.target.closest("[data-zoom]");
       if (z) { openLightbox(z.dataset.zoom, z.dataset.cap); return; }
 
+      const j = e.target.closest("[data-jump]");
+      if (j) {
+        const target = document.getElementById(j.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
       const btn = e.target.closest("[data-act]");
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
       const { act, pid, vk, vv, key } = btn.dataset;
-      if (act === "var") { state.sel[pid].vv[vk] = vv; renderAllProducts(); }
-      else if (act === "add") { state.sel[pid].addon = !state.sel[pid].addon; renderAllProducts(); }
-      else if (act === "inc" || act === "dec") {
+      if (act === "var") {
+        if (isProductSoldOut(pid)) return;
+        state.sel[pid].vv[vk] = vv;
+        renderAllProducts();
+      } else if (act === "add") {
+        if (isProductSoldOut(pid)) return;
+        state.sel[pid].addon = !state.sel[pid].addon;
+        renderAllProducts();
+      } else if (act === "inc" || act === "dec") {
         const p = getP(pid), s = state.sel[pid];
         changeQty(pid, vText(p, s.vv), s.addon, act === "inc" ? 1 : -1);
       } else if (act === "rm") {
         state.cart.delete(decodeURIComponent(key));
-        renderAllProducts(); renderSummary();
+        renderAllProducts();
+        renderSummary();
+        if (state.slotQuotaMode === "ITEM") {
+          ensureValidSchedule(true);
+          renderDates();
+          renderTimes();
+        }
+        renderCards();
       } else if (act === "linc" || act === "ldec") {
         const it = state.cart.get(decodeURIComponent(key));
         if (it) changeQty(it.pid, it.vt, it.add, act === "linc" ? 1 : -1);
       }
     });
+
+    document.getElementById("syncRefreshBtn").addEventListener("click", () => fetchLiveStock(true));
+    document.getElementById("slotRefreshBtn").addEventListener("click", () => fetchLiveStock(true));
 
     document.querySelectorAll(".nav-pill").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1913,16 +2633,31 @@
 
     document.getElementById("dateGrid").addEventListener("click", e => {
       const c = e.target.closest(".d-chip");
-      if (!c) return;
-      state.date = c.dataset.date;
-      document.querySelectorAll(".d-chip").forEach(x => x.classList.toggle("active", x === c));
+      if (!c || c.disabled) return;
+      const picked = c.dataset.date;
+      if (!isDateAvailable(picked)) {
+        toast("Tanggal tersebut sudah penuh");
+        return;
+      }
+      state.date = picked;
+      if (!isSlotAvailable(state.date, state.time)) {
+        const firstOpen = CONFIG.PICKUP_TIMES.find(t => isSlotAvailable(state.date, t.value));
+        if (firstOpen) state.time = firstOpen.value;
+      }
+      renderDates();
+      renderTimes();
     });
 
     document.getElementById("timeGrid").addEventListener("click", e => {
       const c = e.target.closest(".t-chip");
-      if (!c) return;
-      state.time = c.dataset.time;
-      document.querySelectorAll(".t-chip").forEach(x => x.classList.toggle("active", x === c));
+      if (!c || c.disabled) return;
+      const picked = c.dataset.time;
+      if (!isSlotAvailable(state.date, picked)) {
+        toast(`Slot ${picked} sudah habis, silakan pilih jam lain`);
+        return;
+      }
+      state.time = picked;
+      renderTimes();
     });
 
     const sameBox = document.getElementById("sameAsBuyer");
@@ -1946,8 +2681,6 @@
       { label: "+ Ucapan Galungan", text: "Rahajeng Rahina Galungan & Kuningan. Semoga damai, sehat, dan berlimpah berkah selalu." },
       { label: "+ Doa Hangat", text: "Selamat Hari Raya Galungan! Semoga kebaikan & kebahagiaan selalu menyertai keluarga." }
     ];
-    let cardSeq = 1;
-    state.cards = [{ id: cardSeq++, to: "", from: "", msg: "" }];
 
     function escAttr(s) {
       return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1965,43 +2698,83 @@
     }
 
     function renderCards() {
-      const list = document.getElementById("cardsList");
+      const eligibleQty = getEligibleCardQty();
+      const eligible = eligibleQty > 0;
       const badge = document.getElementById("cardsCountBadge");
-      if (badge) badge.textContent = `${state.cards.length} Kartu`;
-      list.innerHTML = state.cards.map((card, idx) => `
-        <div class="ucapan-item" data-card-id="${card.id}">
-          <div class="ucapan-item-head">
-            <span class="ucapan-item-title">💌 Kartu Ucapan #${idx + 1}</span>
-            ${state.cards.length > 1 ? `<button type="button" class="ucapan-del-btn" data-del-card="${card.id}">Hapus</button>` : ""}
-          </div>
-          <div class="field">
-            <label for="cardTo-${card.id}">To (Kepada)</label>
-            <input class="inp" type="text" id="cardTo-${card.id}" data-field="to" data-cid="${card.id}" value="${escAttr(card.to)}" placeholder="Contoh: Keluarga Besar Bapak Wayan" />
-          </div>
-          <div class="field">
-            <label for="cardFrom-${card.id}">From (Dari)</label>
-            <input class="inp" type="text" id="cardFrom-${card.id}" data-field="from" data-cid="${card.id}" value="${escAttr(card.from)}" placeholder="Contoh: Putu &amp; Keluarga" />
-          </div>
-          <div class="field">
-            <label for="cardMsg-${card.id}">
-              <span>Pesan Singkat</span>
-              <span style="color:var(--muted); font-weight:600;" id="msgCnt-${card.id}">${card.msg.length}/220</span>
-            </label>
-            <textarea class="txt" id="cardMsg-${card.id}" data-field="msg" data-cid="${card.id}" maxlength="220" placeholder="Tulis doa atau ucapan hangat untuk penerima...">${escAttr(card.msg)}</textarea>
-            <div class="quick-msgs">
-              ${QUICK_MSGS.map((q, qi) => `<button type="button" class="q-btn" data-qid="${qi}" data-cid="${card.id}">${q.label}</button>`).join("")}
+      const lockedBox = document.getElementById("cardsLockedBox");
+      const lockedMsg = document.getElementById("cardsLockedMsg");
+      const activeArea = document.getElementById("cardsActiveArea");
+      const list = document.getElementById("cardsList");
+      const addBtn = document.getElementById("addCardBtn");
+      const limitNote = document.getElementById("cardsLimitNote");
+
+      if (!eligible) {
+        badge.textContent = "Terkunci";
+        badge.className = "cards-count-badge locked";
+        lockedBox.style.display = "block";
+        activeArea.style.display = "none";
+        lockedMsg.innerHTML = getTotalCartQty() > 0
+          ? `Pesananmu saat ini belum memilih <strong>Paket Hampers (A–D)</strong> maupun <strong>Add-on Hiasan Galungan</strong> pada Strudel/Bolu, sehingga kartu ucapan belum aktif.`
+          : `Pilih salah satu <strong>Paket Hampers (A–D)</strong> atau centang <strong>Add-on Hiasan Galungan</strong> pada Strudel/Bolu untuk membuka kartu ucapan gratis.`;
+        return;
+      }
+
+      lockedBox.style.display = "none";
+      activeArea.style.display = "block";
+
+      if (!state.cards.length) state.cards = [{ id: cardSeq++, to: "", from: "", msg: "" }];
+
+      const hasExcess = state.cards.length > eligibleQty;
+      badge.textContent = hasExcess
+        ? `${state.cards.length} Kartu (${eligibleQty} aktif)`
+        : `${state.cards.length} / ${eligibleQty} Kartu`;
+      badge.className = hasExcess ? "cards-count-badge warn" : "cards-count-badge";
+
+      list.innerHTML = state.cards.map((card, idx) => {
+        const inactive = idx >= eligibleQty;
+        return `
+          <div class="ucapan-item ${inactive ? 'inactive-excess' : ''}" data-card-id="${card.id}">
+            <div class="ucapan-item-head">
+              <span class="ucapan-item-title">💌 Kartu Ucapan #${idx + 1} ${inactive ? '<span style="font-size:10px;color:var(--brand-red);">(Nonaktif)</span>' : ''}</span>
+              ${state.cards.length > 1 ? `<button type="button" class="ucapan-del-btn" data-del-card="${card.id}">Hapus</button>` : ""}
+            </div>
+            ${inactive ? `<div class="ucapan-excess-note">Kartu ini tidak akan ikut terkirim karena jatah kartu saat ini maksimal ${eligibleQty}. Tambah Hampers/Add-on Hiasan atau hapus kartu ini.</div>` : ''}
+            <div class="field">
+              <label for="cardTo-${card.id}">To (Kepada)</label>
+              <input class="inp" type="text" id="cardTo-${card.id}" data-field="to" data-cid="${card.id}" value="${escAttr(card.to)}" placeholder="Contoh: Keluarga Besar Bapak Wayan" ${inactive ? 'disabled' : ''} />
+            </div>
+            <div class="field">
+              <label for="cardFrom-${card.id}">From (Dari)</label>
+              <input class="inp" type="text" id="cardFrom-${card.id}" data-field="from" data-cid="${card.id}" value="${escAttr(card.from)}" placeholder="Contoh: Putu &amp; Keluarga" ${inactive ? 'disabled' : ''} />
+            </div>
+            <div class="field">
+              <label for="cardMsg-${card.id}">
+                <span>Pesan Singkat</span>
+                <span style="color:var(--muted); font-weight:600;" id="msgCnt-${card.id}">${card.msg.length}/220</span>
+              </label>
+              <textarea class="txt" id="cardMsg-${card.id}" data-field="msg" data-cid="${card.id}" maxlength="220" placeholder="Tulis doa atau ucapan hangat untuk penerima..." ${inactive ? 'disabled' : ''}>${escAttr(card.msg)}</textarea>
+              <div class="quick-msgs">
+                ${QUICK_MSGS.map((q, qi) => `<button type="button" class="q-btn" data-qid="${qi}" data-cid="${card.id}" ${inactive ? 'disabled' : ''}>${q.label}</button>`).join("")}
+              </div>
+            </div>
+            <div class="card-prev">
+              <div class="card-prev-top"><span>Pratinjau Kartu #${idx + 1}</span><span>BANANETTES ✦</span></div>
+              <div class="card-prev-txt">
+                <div style="font-weight:700;" id="pTo-${card.id}">${card.to.trim() ? `Kepada: ${escAttr(card.to.trim())}` : "Kepada: …"}</div>
+                <div class="card-prev-msg" id="pMsg-${card.id}">${card.msg.trim() ? `“${escAttr(card.msg.trim())}”` : "“Tulis ucapan di atas untuk melihat pratinjaunya di sini.”"}</div>
+                <div class="card-prev-from" id="pFrom-${card.id}">${card.from.trim() ? `Dari: ${escAttr(card.from.trim())}` : "Dari: …"}</div>
+              </div>
             </div>
           </div>
-          <div class="card-prev">
-            <div class="card-prev-top"><span>Pratinjau Kartu #${idx + 1}</span><span>BANANETTES ✦</span></div>
-            <div class="card-prev-txt">
-              <div style="font-weight:700;" id="pTo-${card.id}">${card.to.trim() ? `Kepada: ${escAttr(card.to.trim())}` : "Kepada: …"}</div>
-              <div class="card-prev-msg" id="pMsg-${card.id}">${card.msg.trim() ? `“${escAttr(card.msg.trim())}”` : "“Tulis ucapan di atas untuk melihat pratinjaunya di sini.”"}</div>
-              <div class="card-prev-from" id="pFrom-${card.id}">${card.from.trim() ? `Dari: ${escAttr(card.from.trim())}` : "Dari: …"}</div>
-            </div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      const canAddMore = state.cards.length < eligibleQty;
+      addBtn.disabled = !canAddMore;
+      addBtn.textContent = canAddMore
+        ? "+ Tambah Kartu Ucapan"
+        : `Batas maks. ${eligibleQty} kartu tercapai`;
+      limitNote.textContent = `Jatah kartu ucapan aktif: ${eligibleQty} kartu (sesuai total Paket Hampers A–D & item ber-Add-on Hiasan Galungan).`;
 
       list.querySelectorAll("[data-field]").forEach(el => {
         el.addEventListener("input", () => {
@@ -2037,6 +2810,11 @@
     }
 
     document.getElementById("addCardBtn").addEventListener("click", () => {
+      const eligibleQty = getEligibleCardQty();
+      if (state.cards.length >= eligibleQty) {
+        toast(`Maks. ${eligibleQty} kartu sesuai jumlah Hampers/Add-on Hiasan`);
+        return;
+      }
       const lastFrom = state.cards.length ? state.cards[state.cards.length - 1].from : "";
       const nc = { id: cardSeq++, to: "", from: lastFrom, msg: "" };
       state.cards.push(nc);
@@ -2049,7 +2827,6 @@
       toast(`Kartu Ucapan #${state.cards.length} ditambahkan`);
     });
 
-    function syncCard() { renderCards(); }
     document.querySelectorAll(".inp").forEach(el => el.addEventListener("input", () => el.classList.remove("err")));
 
     document.getElementById("lbClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("show"));
@@ -2069,7 +2846,7 @@
       state.cart.forEach(item => {
         const p = getP(item.pid);
         const nm = p.cat === "hampers" ? `${p.code}: ${p.name}` : p.name;
-        const opt = [item.vt, item.add ? "+ Hiasan Galungan" : ""].filter(Boolean).join(", ");
+        const opt = [item.vt, item.add ? "+ Hiasan Galungan & Kartu" : ""].filter(Boolean).join(", ");
         const sub = (p.price + (item.add ? p.addonPrice : 0)) * item.qty;
         out.push(`${i}. ${nm}${opt ? " (" + opt + ")" : ""} x${item.qty} — ${rp(sub)}`);
         i++;
@@ -2081,20 +2858,26 @@
       return new Promise(resolve => {
         if (typeof google !== "undefined" && google.script && google.script.run) {
           google.script.run
-            .withSuccessHandler(() => resolve(true))
-            .withFailureHandler(() => resolve(false))
+            .withSuccessHandler(res => resolve({ transportOk: true, data: res || { ok: true } }))
+            .withFailureHandler(err => resolve({ transportOk: false, error: String(err) }))
             .simpanPesanan(payload);
           return;
         }
-        if (CONFIG.GOOGLE_SHEET_WEBHOOK_URL.trim()) {
-          fetch(CONFIG.GOOGLE_SHEET_WEBHOOK_URL.trim(), {
-            method: "POST", mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          }).then(() => resolve(true)).catch(() => resolve(false));
+        const url = (CONFIG.GOOGLE_SHEET_WEBHOOK_URL || "").trim();
+        if (!url) {
+          resolve({ transportOk: false, skipped: true });
           return;
         }
-        resolve(false);
+        // Gunakan text/plain agar tetap CORS simple request tanpa preflight, namun respons JSON tetap terbaca
+        fetch(url, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+          .then(r => r.json())
+          .then(data => resolve({ transportOk: true, data }))
+          .catch(err => resolve({ transportOk: false, error: String(err) }));
       });
     }
 
@@ -2108,6 +2891,40 @@
         document.getElementById("sec-hampers").scrollIntoView({ behavior: "smooth" });
         return;
       }
+
+      // Validasi ulang stok produk lokal sebelum kirim
+      const stockErrors = [];
+      PRODUCTS.forEach(p => {
+        const qty = getCartQtyForProduct(p.id);
+        if (!qty) return;
+        const st = getProductStock(p.id);
+        if (st !== null && qty > st) {
+          stockErrors.push(`${p.name} (sisa ${st})`);
+        }
+      });
+      if (stockErrors.length) {
+        reconcileCartWithStock(false);
+        renderAllProducts();
+        renderSummary();
+        renderCards();
+        err.textContent = "Stok tidak mencukupi untuk: " + stockErrors.join(", ") + ". Keranjang telah disesuaikan.";
+        err.classList.add("show");
+        return;
+      }
+
+      // Validasi ulang jadwal & slot jam
+      if (!isDateAvailable(state.date) || !isSlotAvailable(state.date, state.time)) {
+        const okAny = ensureValidSchedule(false);
+        renderDates();
+        renderTimes();
+        err.textContent = okAny
+          ? `Slot jam yang dipilih sudah penuh. Silakan cek kembali jadwal pengiriman di bagian 3 (dipindah otomatis ke ${state.date}, ${state.time}).`
+          : "Maaf, semua jadwal tanggal & jam pengiriman sudah penuh.";
+        err.classList.add("show");
+        document.getElementById("sec-form").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
       const reqs = [
         { el: bName, l: "Nama Pemesan" }, { el: bPhone, l: "No. WA Pemesan" },
         { el: rName, l: "Nama Penerima" }, { el: rPhone, l: "No. WA Penerima" }
@@ -2123,34 +2940,86 @@
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      document.getElementById("submitTxt").innerHTML = `<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span>Menyimpan...`;
+      document.getElementById("submitTxt").innerHTML = `<span class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px;"></span>Cek stok &amp; simpan...`;
 
       const oid = makeOrderId();
       const lines = detailLines();
+      const eligibleQty = getEligibleCardQty();
+      const activeCards = eligibleQty > 0 ? state.cards.slice(0, eligibleQty) : [];
+
+      const itemsPayload = Array.from(state.cart.values()).map(item => {
+        const p = getP(item.pid);
+        return {
+          pid: item.pid,
+          name: p.cat === "hampers" ? `${p.code}: ${p.name}` : p.name,
+          vt: item.vt,
+          add: !!item.add,
+          includeCard: !!p.includeCard,
+          qty: item.qty
+        };
+      });
+
       const payload = {
         idPesanan: oid,
         namaPemesan: bName.value.trim(), waPemesan: bPhone.value.trim(),
         namaPenerima: rName.value.trim(), waPenerima: rPhone.value.trim(),
-        metode: state.method, tanggalKirim: `${state.date} (${state.time})`, jamPengambilan: state.time,
+        metode: state.method,
+        tanggalRaw: state.date,
+        tanggalKirim: `${state.date} (${state.time})`,
+        jamPengambilan: state.time,
         detailPesanan: lines.join(" | "),
-        qtyHampers: t.qH, qtyStrudel: t.qS, qtyBolu: t.qB,
+        items: itemsPayload,
+        qtyHampers: t.qH, qtyStrudel: t.qS, qtyBolu: t.qB, qtyTotal: t.tQty,
         subtotalProduk: t.sub, totalAddon: t.tAdd, diskon: t.disc, totalBayar: t.grand,
-        jumlahKartu: state.cards.length,
-        ucapanTo: state.cards.length === 1
-          ? state.cards[0].to.trim()
-          : state.cards.map((c, i) => `[Kartu ${i + 1}] ${c.to.trim() || "-"}`).join(" | "),
-        ucapanFrom: state.cards.length === 1
-          ? state.cards[0].from.trim()
-          : state.cards.map((c, i) => `[Kartu ${i + 1}] ${c.from.trim() || "-"}`).join(" | "),
-        pesanKartu: state.cards.length === 1
-          ? state.cards[0].msg.trim()
-          : state.cards.map((c, i) => `[Kartu ${i + 1}] ${c.msg.trim() || "-"}`).join(" | ")
+        cardEligibleQty: eligibleQty,
+        jumlahKartu: activeCards.length,
+        ucapanTo: activeCards.length === 0 ? "" : (activeCards.length === 1
+          ? activeCards[0].to.trim()
+          : activeCards.map((c, i) => `[Kartu ${i + 1}] ${c.to.trim() || "-"}`).join(" | ")),
+        ucapanFrom: activeCards.length === 0 ? "" : (activeCards.length === 1
+          ? activeCards[0].from.trim()
+          : activeCards.map((c, i) => `[Kartu ${i + 1}] ${c.from.trim() || "-"}`).join(" | ")),
+        pesanKartu: activeCards.length === 0 ? "" : (activeCards.length === 1
+          ? activeCards[0].msg.trim()
+          : activeCards.map((c, i) => `[Kartu ${i + 1}] ${c.msg.trim() || "-"}`).join(" | "))
       };
+
+      const result = await saveSheet(payload);
+      btn.disabled = false;
+      document.getElementById("submitTxt").textContent = "Kirim Order ke WhatsApp";
+
+      if (result.transportOk && result.data) {
+        // Sinkron stok & slot terbaru yang dikembalikan server
+        applyLiveData(result.data, false);
+        if (result.data.ok === false && (result.data.code === "OUT_OF_STOCK" || result.data.code === "SLOT_FULL")) {
+          reconcileCartWithStock(false);
+          ensureValidSchedule(false);
+          renderAllProducts();
+          renderSummary();
+          renderDates();
+          renderTimes();
+          renderCards();
+          err.textContent = result.data.message || "Stok atau slot jam sudah habis. Mohon sesuaikan pesananmu.";
+          err.classList.add("show");
+          err.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
 
       const biaya = [`Subtotal Produk: ${rp(t.sub)}`];
       if (t.tAdd > 0) biaya.push(`Add-on Hiasan Galungan: ${rp(t.tAdd)}`);
       if (t.disc > 0) biaya.push(`Diskon 5% Early Bird: -${rp(t.disc)}`);
       biaya.push(`*Total Bayar: ${rp(t.grand)}*`);
+
+      const kartuBlock = activeCards.length === 0
+        ? [`*Kartu Ucapan*`, `Tidak termasuk (tanpa Paket Hampers / Add-on Hiasan Galungan)`]
+        : (activeCards.length === 1
+            ? [`*Isi Kartu Ucapan*`, `To: ${activeCards[0].to.trim() || "-"}`, `From: ${activeCards[0].from.trim() || "-"}`, `Pesan: ${activeCards[0].msg.trim() || "-"}`]
+            : [
+                `*Isi Kartu Ucapan (${activeCards.length} Kartu)*`,
+                ...activeCards.map((c, i) => `• *Kartu #${i + 1}*\n  To: ${c.to.trim() || "-"}\n  From: ${c.from.trim() || "-"}\n  Pesan: ${c.msg.trim() || "-"}`)
+              ]
+          );
 
       const msg = [
         `*PESANAN ${CONFIG.BUSINESS_NAME.toUpperCase()}*`,
@@ -2160,13 +3029,7 @@
         `*Pengambilan & Jadwal*`, `Metode: ${payload.metode}`, `Tanggal Kirim: ${state.date}`, `Jam Pengambilan: ${state.time}`, ``,
         `*Rincian Pesanan*`, lines.join("\n"), ``,
         `*Ringkasan Biaya*`, biaya.join("\n"), ``,
-        ...(state.cards.length === 1
-          ? [`*Isi Kartu Ucapan*`, `To: ${state.cards[0].to.trim() || "-"}`, `From: ${state.cards[0].from.trim() || "-"}`, `Pesan: ${state.cards[0].msg.trim() || "-"}`]
-          : [
-              `*Isi Kartu Ucapan (${state.cards.length} Kartu)*`,
-              ...state.cards.map((c, i) => `• *Kartu #${i + 1}*\n  To: ${c.to.trim() || "-"}\n  From: ${c.from.trim() || "-"}\n  Pesan: ${c.msg.trim() || "-"}`)
-            ]
-        ), ``,
+        ...kartuBlock, ``,
         `_(Promo diskon 5% berlaku s/d 31 Desember 2026)_`,
         `Mohon konfirmasi ketersediaan & info pembayaran ya. Terima kasih!`
       ].join("\n");
@@ -2174,16 +3037,13 @@
       const waUrl = "https:" + "//wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
       state.lastMsg = msg;
 
-      const saved = await saveSheet(payload);
-      btn.disabled = false;
-      document.getElementById("submitTxt").textContent = "Kirim Order ke WhatsApp";
-
+      const savedOk = !!(result.transportOk && result.data && result.data.ok !== false);
       document.getElementById("mOid").textContent = `No. Order: ${oid}`;
       document.getElementById("mPrev").textContent = msg;
       document.getElementById("mWa").href = waUrl;
-      document.getElementById("mDesc").textContent = saved
-        ? "Pesanan berhasil tercatat di sistem! Ketuk tombol hijau untuk mengirim ke WhatsApp admin."
-        : "Format pesanan sudah siap! Ketuk tombol hijau di bawah untuk membuka WhatsApp admin.";
+      document.getElementById("mDesc").textContent = savedOk
+        ? "Pesanan berhasil tercatat & stok otomatis diperbarui! Ketuk tombol hijau untuk mengirim ke WhatsApp admin."
+        : "Format pesanan siap dikirim! Status pencatatan otomatis tidak dapat dikonfirmasi (koneksi/CORS) — lanjut kirim ke WhatsApp agar admin langsung cek stok ya.";
       document.getElementById("confirmModal").classList.add("show");
       try { window.open(waUrl, "_blank", "noopener,noreferrer"); } catch (_) {}
     });
@@ -2208,18 +3068,28 @@
       document.querySelectorAll(".m-card").forEach(x => x.classList.toggle("active", x.dataset.method === state.method));
       state.date = CONFIG.DELIVERY_DATES[0].value;
       state.time = CONFIG.PICKUP_TIMES[0].value;
-      sameBox.checked = false; syncRec(); syncCard();
+      sameBox.checked = false; syncRec();
+      ensureValidSchedule(false);
       renderDates(); renderTimes();
-      renderAllProducts(); renderSummary();
+      renderAllProducts(); renderSummary(); renderCards();
       document.getElementById("confirmModal").classList.remove("show");
+      fetchLiveStock(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // Segarkan stok otomatis saat user balik ke tab browser
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") fetchLiveStock(true);
+    });
+
+    // Inisialisasi tampilan awal lalu tarik stok live dari Google Sheet
+    ensureValidSchedule(false);
     renderDates();
     renderTimes();
     renderAllProducts();
     renderSummary();
-    syncCard();
+    renderCards();
+    fetchLiveStock(true);
   </script>
 </body>
 </html>
